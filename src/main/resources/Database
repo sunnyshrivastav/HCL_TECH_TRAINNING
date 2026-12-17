@@ -1,0 +1,25 @@
+// This is the database i have created.
+
+CREATE DATABASE IF NOT EXISTS university;
+USE university;
+
+CREATE TABLE students (
+    student_id INT PRIMARY KEY,
+    name VARCHAR(100) NOT NULL,
+    age INT NOT NULL CHECK (age >= 18)
+);
+
+CREATE TABLE courses (
+    course_name VARCHAR(100) PRIMARY KEY,
+    capacity INT NOT NULL
+);
+
+CREATE TABLE enrollments (
+    student_id INT,
+    course_name VARCHAR(100),
+    FOREIGN KEY (student_id) REFERENCES students(student_id),
+    FOREIGN KEY (course_name) REFERENCES courses(course_name)
+);
+
+
+INSERT INTO courses VALUES ('Mathematics', 2), ('Physics', 2), ('Chemistry', 1);
